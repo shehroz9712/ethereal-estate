@@ -103,6 +103,29 @@
                         </div>
                     </div>
 
+                    <!-- What describes you best? -->
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.16em] font-semibold text-gray-500 mb-2">What describes you best? *</label>
+                        <div class="grid grid-cols-2 gap-2.5" x-data="{ roleDesc: 'Buyer' }">
+                            @foreach (['Buyer', 'Seller', 'Investor', 'Real Estate Agent'] as $option)
+                                <label class="flex items-center gap-2.5 px-3 py-2 rounded border cursor-pointer transition-all text-xs"
+                                       :class="roleDesc === '{{ $option }}' ? 'border-[#d5a94e] bg-[#fdfaf4] text-gray-900 font-semibold' : 'border-gray-200 bg-gray-50 text-gray-600 hover:border-gray-300'">
+                                    <input type="radio"
+                                           name="role_description"
+                                           value="{{ $option }}"
+                                           x-model="roleDesc"
+                                           class="sr-only" />
+                                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition-colors"
+                                          :class="roleDesc === '{{ $option }}' ? 'border-[#d5a94e]' : 'border-gray-400'">
+                                        <span class="w-2 h-2 rounded-full bg-[#d5a94e] transition-transform"
+                                              x-show="roleDesc === '{{ $option }}'"></span>
+                                    </span>
+                                    <span>{{ $option }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </div>
+
                     <div>
                         <label class="block text-[10px] uppercase tracking-[0.16em] font-semibold text-gray-500 mb-1">Specific Inquiries or Requirements</label>
                         <textarea name="notes"

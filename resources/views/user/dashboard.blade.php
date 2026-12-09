@@ -178,8 +178,9 @@
             @else
                 <div class="py-8 text-center bg-gray-50 rounded-xl">
                     <p class="text-xs text-gray-500 font-light mb-3">No properties saved yet.</p>
-                    <a href="{{ route('properties.index') }}" class="text-xs font-semibold text-[#d5a94e] hover:underline">
-                        Explore Featured Properties →
+                    <a href="{{ route('properties.index') }}" class="text-xs font-semibold text-[#d5a94e] hover:underline inline-flex items-center gap-1">
+                        <span>Explore MLS Listings</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
                 </div>
             @endif

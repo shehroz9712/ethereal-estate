@@ -24,7 +24,7 @@
                 <input type="text"
                        name="search"
                        x-ref="globalSearchInput"
-                       placeholder="Search by city, town, postal code or area..."
+                       placeholder="City, community, developer, etc."
                        class="w-full h-14 pl-12 pr-12 text-sm sm:text-base text-gray-900 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-[#c5983e] focus:bg-white transition-colors" />
                 <button type="submit"
                         class="absolute right-3 px-4 py-2 bg-[#c5983e] hover:bg-[#b08432] text-white text-xs uppercase tracking-wider font-semibold rounded-lg transition-colors cursor-pointer">
@@ -34,8 +34,8 @@
 
             <!-- Quick Suggestions / Popular Areas -->
             <div class="flex flex-wrap items-center gap-2 pt-4">
-                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Popular Areas:</span>
-                @foreach (['Bowmanville', 'Oshawa', 'Whitby', 'Ajax', 'King City', 'Richmond Hill'] as $area)
+                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold">Popular Cities:</span>
+                @foreach (['Caledon', 'Mississauga', 'Oakville', 'Milton', 'Brampton', 'Oshawa', 'Pickering', 'Ajax'] as $area)
                     <a href="{{ route('pre-construction', ['search' => $area]) }}"
                        class="text-[11px] px-2.5 py-1 rounded bg-gray-100 hover:bg-[#c5983e]/20 text-gray-700 hover:text-[#0b2112] transition-colors">
                         {{ $area }}
@@ -53,7 +53,7 @@
                 </a>
                 <span>•</span>
                 <a href="{{ route('properties.index') }}" class="inline-flex items-center gap-1 hover:text-[#c5983e] transition-colors font-medium">
-                    <span>Featured Listings</span>
+                    <span>MLS Listings</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
             </div>

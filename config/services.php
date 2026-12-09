@@ -40,4 +40,11 @@ return [
         'pixel_key' => env('FOLLOWUPBOSS_PIXEL_KEY'),
     ],
 
+    'mls' => [
+        'provider' => env('MLS_PROVIDER', 'reso'), // reso, proptx, bridge, crea_ddf
+        'api_url' => env('MLS_API_URL', ''),
+        'api_key' => env('MLS_API_KEY', ''),
+        'timeout' => (int) env('MLS_API_TIMEOUT', 10),
+    ],
+
 ];

@@ -72,7 +72,7 @@
                     <i class="fa-solid fa-arrow-up rotate-45 text-[9px]"></i>
                 </a>
                 <a href="{{ route('properties.index') }}" class="flex items-center justify-between px-4 py-1.5 text-xs text-gray-500 hover:text-[#d5a94e] transition-colors">
-                    <span>Featured Properties</span>
+                    <span>MLS Listings</span>
                     <i class="fa-solid fa-arrow-up rotate-45 text-[9px]"></i>
                 </a>
                 <a href="{{ route('rebate-calculator') }}" class="flex items-center justify-between px-4 py-1.5 text-xs text-gray-500 hover:text-[#d5a94e] transition-colors">

@@ -4,9 +4,9 @@
     <div class="px-4 sm:px-8 lg:px-14 pt-4">
         <div class="relative w-full h-[360px] sm:h-[420px] rounded-2xl overflow-hidden shadow-2xl bg-[#09150e] flex items-center justify-center text-center p-6">
             <img src="{{ asset('assets/images/about/Group 1686565521.png') }}"
-                 onerror="this.src='{{ asset('assets/images/about-video-thumb.jpg') }}'"
-                 alt="Join Ethereal Estates Team"
-                 class="absolute inset-0 w-full h-full object-cover opacity-75" />
+                onerror="this.src='{{ asset('assets/images/about-video-thumb.jpg') }}'"
+                alt="Join Ethereal Estates Team"
+                class="absolute inset-0 w-full h-full object-cover opacity-75" />
             <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/75"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
@@ -24,7 +24,7 @@
     <!-- ═══════════ MAIN NARRATIVE & APPLICATION FORM (per specification) ═══════════ -->
     <section class="px-6 lg:px-14 py-16 lg:py-24 bg-white">
         <div class="max-w-4xl mx-auto space-y-12">
-            
+
             <!-- Page Copy per specification -->
             <div class="text-center max-w-2xl mx-auto space-y-5">
                 <h2 class="font-fragment text-2xl sm:text-3xl lg:text-4xl uppercase tracking-[0.04em] text-[#111111]">
@@ -44,7 +44,7 @@
             <!-- Application Form Directly Below Copy per specification -->
             <div class="bg-[#fdfaf4] border border-gray-200 rounded-2xl p-6 sm:p-12 shadow-sm">
                 <h3 class="font-fragment text-xl sm:text-2xl uppercase tracking-[0.04em] text-[#111111] mb-6 text-center">
-                    Join Ethereal Application Form
+                    Apply here to join Ethereal Estates
                 </h3>
 
                 <form action="{{ route('inquiries.join') }}" method="POST" class="space-y-5">
@@ -73,7 +73,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-[10px] uppercase tracking-[0.16em] font-semibold text-gray-500 mb-1">RECO / License #</label>
+                            <label class="block text-[10px] uppercase tracking-[0.16em] font-semibold text-gray-500 mb-1">RECO / License # (optional)</label>
                             <input type="text" name="license_number" placeholder="License Number" class="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded text-xs text-gray-800 focus:outline-none focus:border-[#d5a94e]" />
                         </div>
                         <div>

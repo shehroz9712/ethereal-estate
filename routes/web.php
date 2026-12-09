@@ -24,6 +24,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/pre-construction', [PreConstructionController::class, 'index'])->name('pre-construction');
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
+Route::get('/mls-listings', [PropertyController::class, 'index'])->name('mls.listings');
+Route::get('/api/mls/listings', [PropertyController::class, 'mlsApiIndex'])->name('api.mls.listings');
 Route::redirect('/featured-properties', '/properties');
 Route::redirect('/featured-listings', '/properties');
 Route::get('/properties/{slug}', [PropertyController::class, 'show'])->name('properties.show');
@@ -38,6 +40,22 @@ Route::get('/join-ethereal', [PageController::class, 'joinEthereal'])->name('joi
 
 Route::get('/news', [ArticleController::class, 'index'])->name('news.index');
 Route::get('/news/{slug}', [ArticleController::class, 'show'])->name('news.show');
+
+/*
+|--------------------------------------------------------------------------
+| Legacy .php URL Redirects
+|--------------------------------------------------------------------------
+*/
+Route::redirect('/index.php', '/');
+Route::redirect('/about.php', '/about');
+Route::redirect('/our-story.php', '/our-story');
+Route::redirect('/genius.php', '/genius');
+Route::redirect('/contact.php', '/contact');
+Route::redirect('/pre-construction.php', '/pre-construction');
+Route::redirect('/featured-properties.php', '/properties');
+Route::redirect('/rebate-calculator.php', '/rebate-calculator');
+Route::redirect('/join-ethereal.php', '/join-ethereal');
+Route::redirect('/news.php', '/news');
 
 /*
 |--------------------------------------------------------------------------

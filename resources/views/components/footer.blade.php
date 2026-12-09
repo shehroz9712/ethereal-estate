@@ -12,11 +12,11 @@
                 </a>
                 <p class="text-[12px] tracking-[0.25em] text-[#c5983e] font-serif italic">Let's Talk Real Estate</p>
                 <a href="mailto:office@etherealestates.ca"
-                   class="font-fragment text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] text-white hover:text-[#c5983e] transition-colors block leading-none">
+                    class="font-fragment text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] text-white hover:text-[#c5983e] transition-colors block leading-none">
                     office@etherealestates.ca
                 </a>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-xs text-white/60 font-light pt-2">
-                    <p>600 Matheson Blvd W Unit 5<br/>Mississauga, ON L5R 4C1, Canada</p>
+                    <p>600 Matheson Blvd W Unit 5<br />Mississauga, ON L5R 4C1, Canada</p>
                     <div>
                         <span class="text-white/40">Telephone:</span>
                         <a href="tel:+14373767611" class="text-white/85 hover:text-[#c5983e] transition-colors ml-1 font-normal">+1 437 376 7611</a>
@@ -26,10 +26,10 @@
                 <!-- Social pills -->
                 <div class="flex flex-wrap gap-2.5 pt-3">
                     @foreach (['Instagram', 'LinkedIn', 'YouTube', 'Twitter'] as $social)
-                        <a href="#"
-                           class="px-4 py-1.5 rounded-full border border-white/25 text-[11px] font-normal tracking-wide text-white/80 hover:border-[#c5983e] hover:text-[#c5983e] transition-colors">
-                            {{ $social }}
-                        </a>
+                    <a href="#"
+                        class="px-4 py-1.5 rounded-full border border-white/25 text-[11px] font-normal tracking-wide text-white/80 hover:border-[#c5983e] hover:text-[#c5983e] transition-colors">
+                        {{ $social }}
+                    </a>
                     @endforeach
                 </div>
             </div>
@@ -46,7 +46,7 @@
                     </li>
                     <li>
                         <a href="{{ route('properties.index') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
-                            <span>Featured Listings</span>
+                            <span>MLS Listings</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
                     </li>
@@ -58,16 +58,16 @@
                     </li>
                     <li>
                         <button type="button"
-                                @click="savedDrawerOpen = true"
-                                class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors cursor-pointer text-left font-light">
+                            @click="savedDrawerOpen = true"
+                            class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors cursor-pointer text-left font-light">
                             <span>Saved Properties</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </button>
                     </li>
                     <li>
                         <button type="button"
-                                @click="openSearchModal()"
-                                class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors cursor-pointer text-left font-light">
+                            @click="openSearchModal()"
+                            class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors cursor-pointer text-left font-light">
                             <span>Search Properties</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </button>
@@ -85,12 +85,12 @@
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
                     </li>
-                    <li>
+                    <!-- <li>
                         <a href="{{ route('our-story') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
                             <span>Our Story</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
-                    </li>
+                    </li> -->
                     <li>
                         <a href="{{ route('news.index') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
                             <span>Ethereal Edit</span>
@@ -117,32 +117,32 @@
                 <h3 class="font-fragment text-sm sm:text-base uppercase tracking-[0.14em] text-white mb-5">Client Portal</h3>
                 <ul class="space-y-3 text-xs text-white/60 font-light">
                     @auth
-                        <li>
-                            <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('user.dashboard') }}"
-                               class="group/link inline-flex items-center gap-1.5 text-[#c5983e] hover:text-[#d4af37] transition-colors font-medium">
-                                <span>{{ auth()->user()->isAdmin() ? 'Admin Panel' : 'My Account' }}</span>
-                                <i class="fa-solid fa-arrow-up rotate-45 text-[9px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('user.saved-properties') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
-                                <span>Saved Portfolio</span>
-                                <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
-                            </a>
-                        </li>
+                    <li>
+                        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('user.dashboard') }}"
+                            class="group/link inline-flex items-center gap-1.5 text-[#c5983e] hover:text-[#d4af37] transition-colors font-medium">
+                            <span>{{ auth()->user()->isAdmin() ? 'Admin Panel' : 'My Account' }}</span>
+                            <i class="fa-solid fa-arrow-up rotate-45 text-[9px]"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('user.saved-properties') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
+                            <span>Saved Portfolio</span>
+                            <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+                        </a>
+                    </li>
                     @else
-                        <li>
-                            <a href="{{ route('login') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
-                                <span>Client Sign In</span>
-                                <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('register') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
-                                <span>VIP Allocations</span>
-                                <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
-                            </a>
-                        </li>
+                    <li>
+                        <a href="{{ route('login') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
+                            <span>Client Sign In</span>
+                            <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('register') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
+                            <span>VIP Allocations</span>
+                            <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+                        </a>
+                    </li>
                     @endauth
                     <li>
                         <a href="#" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">

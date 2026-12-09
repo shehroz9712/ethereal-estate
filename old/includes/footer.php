@@ -1,4 +1,5 @@
 <?php
+
 /**
  * includes/footer.php
  * Shared dark footer used on every page.
@@ -28,7 +29,7 @@
         </div>
         <!-- Social pills -->
         <div class="flex flex-wrap gap-2">
-          <?php foreach (['Instagram','Twitter','Youtube','Behance','LinkedIn'] as $s): ?>
+          <?php foreach (['Instagram', 'Twitter', 'Youtube', 'Behance', 'LinkedIn'] as $s): ?>
             <a href="#"
               class="px-4 py-1.5 rounded-full border border-white/20 text-[10px] uppercase tracking-[.12em] text-white/70 hover:border-gold hover:text-gold transition-colors">
               <?= $s ?>
@@ -42,11 +43,11 @@
         <h3 class="text-sm uppercase tracking-[.14em] text-white mb-4"
           style="font-family:'PP Fragment Serif Regular',Georgia,serif">Discover More</h3>
         <ul class="space-y-2 text-xs text-white/55 font-light">
-          <li><a href="about.php"                class="hover:text-gold transition-colors">Our Story</a></li>
-          <li><a href="pre-construction.php"     class="hover:text-gold transition-colors">Communities</a></li>
-          <li><a href="genius.php"               class="hover:text-gold transition-colors">Genius</a></li>
-          <li><a href="news.php"                 class="hover:text-gold transition-colors">News</a></li>
-          <li><a href="contact.php"              class="hover:text-gold transition-colors">Contact</a></li>
+          <li><a href="about.php" class="hover:text-gold transition-colors">Who we are </a></li>
+          <li><a href="pre-construction.php" class="hover:text-gold transition-colors">Communities</a></li>
+          <li><a href="genius.php" class="hover:text-gold transition-colors">Genius</a></li>
+          <li><a href="news.php" class="hover:text-gold transition-colors">News</a></li>
+          <li><a href="contact.php" class="hover:text-gold transition-colors">Contact</a></li>
         </ul>
       </div>
 
@@ -55,11 +56,11 @@
         <h3 class="text-sm uppercase tracking-[.14em] text-white mb-4"
           style="font-family:'PP Fragment Serif Regular',Georgia,serif">Quick Links</h3>
         <ul class="space-y-2 text-xs text-white/55 font-light">
-          <li><a href="our-story.php"            class="hover:text-gold transition-colors">Our Story</a></li>
-          <li><a href="rebate-calculator.php"    class="hover:text-gold transition-colors">Rebate Calculator</a></li>
-          <li><a href="join-ethereal.php"        class="hover:text-gold transition-colors">Join Ethereal</a></li>
-          <li><a href="#"                        class="hover:text-gold transition-colors">Terms &amp; Conditions</a></li>
-          <li><a href="#"                        class="hover:text-gold transition-colors">Privacy Policy</a></li>
+          <li><a href="our-story.php" class="hover:text-gold transition-colors">Our Story</a></li>
+          <li><a href="rebate-calculator.php" class="hover:text-gold transition-colors">Rebate Calculator</a></li>
+          <li><a href="join-ethereal.php" class="hover:text-gold transition-colors">Join Ethereal</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Terms &amp; Conditions</a></li>
+          <li><a href="#" class="hover:text-gold transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
 
@@ -70,9 +71,9 @@
                 text-[11px] text-white/35 tracking-[.1em] uppercase">
       <p>&copy; <?= date('Y') ?> Ethereal Estates. All rights reserved.</p>
       <div class="flex items-center gap-6">
-        <a href="index.php"                class="hover:text-gold transition-colors">Home</a>
-        <a href="featured-properties.php"  class="hover:text-gold transition-colors">Properties</a>
-        <a href="about.php"                class="hover:text-gold transition-colors">About</a>
+        <a href="index.php" class="hover:text-gold transition-colors">Home</a>
+        <a href="featured-properties.php" class="hover:text-gold transition-colors">Properties</a>
+        <a href="about.php" class="hover:text-gold transition-colors">About</a>
       </div>
     </div>
 

@@ -69,9 +69,9 @@
 
     <div id="precon-wrap" x-data="{ moreFilters: false }">
 
-        <!-- ═══════════ SUBHEADER ROW ═══════════ -->
-        <div class="bg-white shrink-0 px-6 sm:px-10 lg:px-14 py-3.5 border-b border-gray-100/90">
-            <div class="relative flex items-center justify-between">
+        <!-- ═══════════ SUBHEADER ROW (Below Header: Only Saved Properties on right, Title removed) ═══════════ -->
+        <div class="bg-white shrink-0 px-6 sm:px-10 lg:px-14 py-3 border-b border-gray-100/90">
+            <div class="flex items-center justify-between">
 
                 <!-- Left: Back link -->
                 <div class="flex items-center gap-3 z-10">
@@ -82,62 +82,34 @@
                     </a>
                 </div>
 
-                <!-- Centre: Heading -->
-                <h1 class="font-fragment text-xl sm:text-2xl md:text-3xl lg:text-[30px] uppercase tracking-[0.05em] text-[#111111] absolute left-1/2 -translate-x-1/2 text-center whitespace-nowrap leading-tight select-none font-normal">
-                    Pre-Construction Collection
-                </h1>
-
-                <!-- Right: Quick Actions (Wishlist, Sign In, VIP Action) -->
-                <div class="hidden sm:flex items-center gap-3.5 z-10">
-                    <!-- Wishlist Trigger -->
+                <!-- Right: Only Saved Properties Option -->
+                <div class="flex items-center z-10">
                     <button type="button"
                         @click="savedDrawerOpen = true"
-                        class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdfaf4] hover:bg-[#f6efe1] border border-[#c5983e]/40 text-xs text-gray-800 transition-colors cursor-pointer"
+                        class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fdfaf4] hover:bg-[#f6efe1] border border-[#c5983e]/40 text-xs text-gray-800 transition-colors cursor-pointer"
                         title="Saved Properties">
-                        <i class="fa-solid fa-arrow-up rotate-45 text-[11px] text-[#c5983e]"></i>
-                        <span class="text-[11px] uppercase tracking-wider font-medium">Saved</span>
+                        <i class="fa-solid fa-heart text-[11px] text-[#c5983e]"></i>
+                        <span class="text-[11px] uppercase tracking-wider font-medium">Saved Properties</span>
                         <span class="px-1.5 py-0.2 rounded-full bg-[#c5983e] text-[9.5px] text-white font-bold"
                             x-text="savedItems.length">0</span>
-                    </button>
-
-                    @auth
-                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('user.dashboard') }}"
-                        class="inline-flex items-center gap-1 text-xs uppercase tracking-wider font-semibold text-[#c5983e] hover:underline">
-                        <span>My Account</span>
-                        <i class="fa-solid fa-arrow-up rotate-45 text-[10px]"></i>
-                    </a>
-                    @else
-                    <a href="{{ route('login') }}"
-                        class="text-xs uppercase tracking-wider font-medium text-gray-600 hover:text-[#c5983e] transition-colors">
-                        Sign In
-                    </a>
-                    @endauth
-
-                    <span class="w-[1px] h-3.5 bg-gray-200"></span>
-
-                    <button type="button"
-                        @click="openRegisterModal(null, 'Pre-Construction Ontario Masterlist')"
-                        class="inline-flex items-center gap-1 text-xs uppercase tracking-wider font-semibold text-[#c5983e] hover:underline cursor-pointer">
-                        <span>VIP Price List</span>
-                        <i class="fa-solid fa-arrow-up rotate-45 text-[10px]"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- ═══════════ FILTER BAR (Increased Font Size, Price Range, House Type, KM) ═══════════ -->
+        <!-- ═══════════ FILTER BAR (Price Range, House Type, Bed & Bath — Distance Removed) ═══════════ -->
         <div class="relative z-40 bg-white shrink-0 px-6 sm:px-10 lg:px-14 py-3.5 border-b border-gray-100 overflow-visible">
             <form method="GET" action="{{ route('pre-construction') }}" id="filter-form"
                 class="flex items-center gap-3 select-none flex-wrap xl:flex-nowrap overflow-visible">
 
-                <!-- 1. Search by city, town, postal code or area... -->
+                <!-- 1. City, community, developer, etc. -->
                 <div class="flex-[2.5] min-w-[240px] sm:min-w-[280px]">
                     <div class="relative flex items-center">
                         <i class="fa-solid fa-magnifying-glass text-xs text-gray-400 absolute left-3.5 pointer-events-none"></i>
                         <input type="text"
                             name="search"
                             value="{{ $filters['search'] ?? '' }}"
-                            placeholder="Search by city, town, postal code or area..."
+                            placeholder="City, community, developer, etc."
                             class="w-full h-11 pl-10 pr-16 bg-white border border-gray-200 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#c5983e] focus:ring-1 focus:ring-[#c5983e] transition-colors font-sans"
                             onkeydown="if(event.key === 'Enter'){ event.preventDefault(); document.getElementById('filter-form').submit(); }" />
                         @if(!empty($filters['search']))
@@ -153,19 +125,6 @@
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </button>
                     </div>
-                </div>
-
-                <!-- 2. Distance KM (Miles converted to KM) -->
-                <div class="min-w-[125px] shrink-0">
-                    <select name="km"
-                        onchange="document.getElementById('filter-form').submit()"
-                        class="w-full h-11 px-3.5 bg-white border border-gray-200 rounded-lg text-[13px] font-semibold uppercase tracking-wider text-gray-700 cursor-pointer focus:outline-none focus:border-[#c5983e] font-sans">
-                        <option value="">DISTANCE</option>
-                        <option value="10" {{ ($filters['km'] ?? '') === '10' ? 'selected' : '' }}>10 KM</option>
-                        <option value="25" {{ ($filters['km'] ?? '') === '25' ? 'selected' : '' }}>25 KM</option>
-                        <option value="50" {{ ($filters['km'] ?? '') === '50' ? 'selected' : '' }}>50 KM</option>
-                        <option value="100" {{ ($filters['km'] ?? '') === '100' ? 'selected' : '' }}>100 KM</option>
-                    </select>
                 </div>
 
                 <!-- 3. Price Range (Realm Website Style) -->

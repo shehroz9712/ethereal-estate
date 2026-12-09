@@ -125,7 +125,12 @@
                         <p class="text-[11px] text-gray-500">Sign in to sync your wishlist across all devices.</p>
                         <a href="{{ route('login') }}"
                            class="inline-flex items-center gap-1 text-xs uppercase tracking-wider font-semibold text-[#c5983e] hover:underline">
-                            <span>Sign In / Create Account</span>
+                            <span>Sign In</span>
+                        </a>
+                        <span class="text-gray-300 mx-1">•</span>
+                        <a href="{{ route('register') }}"
+                           class="inline-flex items-center gap-1 text-xs uppercase tracking-wider font-semibold text-[#0b2112] hover:text-[#c5983e] hover:underline">
+                            <span>Sign Up</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[10px]"></i>
                         </a>
                     </div>

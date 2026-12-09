@@ -1,4 +1,4 @@
-<x-layouts.app activePage="properties" title="Featured Listings — Ethereal Estates">
+<x-layouts.app activePage="properties" title="MLS Listings — Ethereal Estates">
 
     @push('styles')
     <style>
@@ -76,8 +76,8 @@
     </style>
     @endpush
 
-    <!-- ═══════════ SUBHEADER ROW (Redesigned without brackets) ═══════════ -->
-    <div class="bg-white border-b border-gray-100 py-3.5 px-6 sm:px-10 lg:px-14">
+    <!-- ═══════════ SUBHEADER ROW (Title removed, Only Saved Properties on right) ═══════════ -->
+    <div class="bg-white border-b border-gray-100 py-3 px-6 sm:px-10 lg:px-14">
         <div class="flex items-center justify-between">
             
             <!-- Left: Back link -->
@@ -89,29 +89,16 @@
                 </a>
             </div>
 
-            <!-- Centre: Heading -->
-            <h1 class="font-fragment text-xl sm:text-2xl md:text-3xl lg:text-[30px] uppercase tracking-[0.05em] text-[#111111] absolute left-1/2 -translate-x-1/2 text-center whitespace-nowrap leading-tight select-none font-normal">
-                Featured Listings
-            </h1>
-
-            <!-- Right: Pagination Number Pills with Arrow buttons -->
-            <div id="pg-pills" class="flex items-center gap-1.5 shrink-0 z-10">
+            <!-- Right: Only Saved Properties Option -->
+            <div class="flex items-center z-10">
                 <button type="button"
-                        id="pill-prev-btn"
-                        class="pg-num-pill transition-all"
-                        onclick="slidePrev()"
-                        title="Previous Properties">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <button type="button" class="pg-num-pill active" data-page="0" onclick="goToPage(0)">1</button>
-                <button type="button" class="pg-num-pill" data-page="1" onclick="goToPage(1)">2</button>
-                <button type="button" class="pg-num-pill" data-page="2" onclick="goToPage(2)">3</button>
-                <button type="button"
-                        id="pill-next-btn"
-                        class="pg-num-pill transition-all"
-                        onclick="slideNext()"
-                        title="Next Properties">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                    @click="savedDrawerOpen = true"
+                    class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fdfaf4] hover:bg-[#f6efe1] border border-[#c5983e]/40 text-xs text-gray-800 transition-colors cursor-pointer"
+                    title="Saved Properties">
+                    <i class="fa-solid fa-heart text-[11px] text-[#c5983e]"></i>
+                    <span class="text-[11px] uppercase tracking-wider font-medium">Saved Properties</span>
+                    <span class="px-1.5 py-0.2 rounded-full bg-[#c5983e] text-[9.5px] text-white font-bold"
+                        x-text="savedItems.length">0</span>
                 </button>
             </div>
 
@@ -252,6 +239,27 @@
                 @endforeach
 
             </div>
+        </div>
+
+        <!-- Pagination Number Pills with Arrow buttons -->
+        <div id="pg-pills" class="flex items-center justify-center gap-1.5 pt-8">
+            <button type="button"
+                    id="pill-prev-btn"
+                    class="pg-num-pill transition-all"
+                    onclick="slidePrev()"
+                    title="Previous Properties">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" class="pg-num-pill active" data-page="0" onclick="goToPage(0)">1</button>
+            <button type="button" class="pg-num-pill" data-page="1" onclick="goToPage(1)">2</button>
+            <button type="button" class="pg-num-pill" data-page="2" onclick="goToPage(2)">3</button>
+            <button type="button"
+                    id="pill-next-btn"
+                    class="pg-num-pill transition-all"
+                    onclick="slideNext()"
+                    title="Next Properties">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
         </div>
 
     </div>

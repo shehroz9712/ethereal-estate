@@ -19,6 +19,7 @@ class StoreRegistrationRequest extends FormRequest
             'last_name' => 'nullable|string|max:100',
             'email' => 'required|email|max:150',
             'phone' => 'nullable|string|max:50',
+            'role_description' => 'nullable|string|max:60',
             'notes' => 'nullable|string|max:1000',
         ];
     }

@@ -34,7 +34,7 @@
                                 </div>
                                 <input type="text"
                                        name="search"
-                                       placeholder="Search by city, town, postal code or area..."
+                                       placeholder="City, community, developer, etc."
                                        class="w-full h-13 sm:h-15 pl-12 sm:pl-14 pr-32 sm:pr-36 bg-white/95 backdrop-blur-md text-gray-900 placeholder-gray-400 text-xs sm:text-sm rounded-full border border-white/30 focus:outline-none focus:ring-2 focus:ring-[#c5983e] shadow-2xl transition-all font-sans" />
                                 <button type="submit"
                                         class="absolute right-1.5 sm:right-2 top-1.5 sm:top-2 bottom-1.5 sm:bottom-2 px-4 sm:px-6 bg-[#c5983e] hover:bg-[#b08432] text-white text-xs uppercase tracking-wider font-semibold rounded-full transition-all duration-300 shadow-md flex items-center gap-1.5 cursor-pointer">
@@ -46,8 +46,8 @@
 
                         <!-- Quick Popular Search Tags -->
                         <div class="flex items-center justify-center flex-wrap gap-2 pt-2 text-[11px] text-white/70">
-                            <span class="text-white/50 uppercase tracking-widest text-[9.5px]">Trending:</span>
-                            @foreach(['Bowmanville', 'Oshawa', 'Whitby', 'Ajax', 'Oakville'] as $city)
+                            <span class="text-white/50 uppercase tracking-widest text-[9.5px]">Cities:</span>
+                            @foreach(['Caledon', 'Mississauga', 'Oakville', 'Milton', 'Brampton', 'Oshawa', 'Pickering', 'Ajax'] as $city)
                                 <a href="{{ route('pre-construction', ['search' => $city]) }}"
                                    class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/25 text-white/90 transition-colors">
                                     {{ $city }}

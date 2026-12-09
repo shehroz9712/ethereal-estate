@@ -53,6 +53,9 @@ class InquiryService
             'email' => $data['email'],
             'phone' => $data['phone'] ?? null,
             'message' => $data['notes'] ?? 'Requested floor plans, pricing, and VIP access.',
+            'extra_data' => !empty($data['role_description']) ? [
+                'role_description' => $data['role_description'],
+            ] : null,
             'status' => 'new',
         ];
 

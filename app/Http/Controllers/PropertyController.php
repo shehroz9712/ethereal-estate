@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Property;
+use App\Services\MlsService;
 use App\Services\PropertyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -12,7 +13,8 @@ use Illuminate\View\View;
 class PropertyController extends Controller
 {
     public function __construct(
-        protected PropertyService $propertyService
+        protected PropertyService $propertyService,
+        protected MlsService $mlsService
     ) {}
 
     public function index(Request $request): View
@@ -50,6 +52,33 @@ class PropertyController extends Controller
             })->values();
 
         return view('pages.properties.index', compact('properties', 'filters'));
+    }
+
+    /**
+     * MLS Listings JSON API endpoint (RESO Web API / PropTx / CREA DDF with local fallback).
+     */
+    public function mlsApiIndex(Request $request): JsonResponse
+    {
+        $filters = $request->only([
+            'search',
+            'city',
+            'type',
+            'house_type',
+            'bedrooms',
+            'bathrooms',
+            'price_range',
+            'max_price',
+        ]);
+
+        $result = $this->mlsService->fetchListings($filters);
+
+        return response()->json([
+            'status' => 'ok',
+            'source' => $result['source'],
+            'provider' => $result['provider'],
+            'count' => $result['listings']->count(),
+            'data' => $result['listings']->values(),
+        ]);
     }
 
     public function show(string $slug): View

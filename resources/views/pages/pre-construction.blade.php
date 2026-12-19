@@ -3,14 +3,14 @@
     @push('styles')
     @php
     $pinPositions = [
-        1 => ['left' => '52%',   'top' => '38%'],
-        2 => ['left' => '44.3%', 'top' => '15%'],
-        3 => ['left' => '16.1%', 'top' => '78%'],
-        4 => ['left' => '33.4%', 'top' => '51%'],
-        5 => ['left' => '74.8%', 'top' => '55%'],
-        6 => ['left' => '90.3%', 'top' => '68%'],
-        7 => ['left' => '28%',   'top' => '25%'],
-        8 => ['left' => '20%',   'top' => '35%'],
+    1 => ['left' => '52%', 'top' => '38%'],
+    2 => ['left' => '44.3%', 'top' => '15%'],
+    3 => ['left' => '16.1%', 'top' => '78%'],
+    4 => ['left' => '33.4%', 'top' => '51%'],
+    5 => ['left' => '74.8%', 'top' => '55%'],
+    6 => ['left' => '90.3%', 'top' => '68%'],
+    7 => ['left' => '28%', 'top' => '25%'],
+    8 => ['left' => '20%', 'top' => '35%'],
     ];
     @endphp
     <style>
@@ -83,7 +83,7 @@
                 </div>
 
                 <!-- Right: Only Saved Properties Option -->
-                <div class="flex items-center z-10">
+                <!-- <div class="flex items-center z-10">
                     <button type="button"
                         @click="savedDrawerOpen = true"
                         class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fdfaf4] hover:bg-[#f6efe1] border border-[#c5983e]/40 text-xs text-gray-800 transition-colors cursor-pointer"
@@ -93,7 +93,7 @@
                         <span class="px-1.5 py-0.2 rounded-full bg-[#c5983e] text-[9.5px] text-white font-bold"
                             x-text="savedItems.length">0</span>
                     </button>
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -113,15 +113,15 @@
                             class="w-full h-11 pl-10 pr-16 bg-white border border-gray-200 rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#c5983e] focus:ring-1 focus:ring-[#c5983e] transition-colors font-sans"
                             onkeydown="if(event.key === 'Enter'){ event.preventDefault(); document.getElementById('filter-form').submit(); }" />
                         @if(!empty($filters['search']))
-                            <a href="{{ route('pre-construction', array_diff_key($filters, ['search' => ''])) }}"
-                               class="absolute right-9 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs p-1 transition-colors"
-                               title="Clear search">
-                                <i class="fa-solid fa-xmark"></i>
-                            </a>
+                        <a href="{{ route('pre-construction', array_diff_key($filters, ['search' => ''])) }}"
+                            class="absolute right-9 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs p-1 transition-colors"
+                            title="Clear search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </a>
                         @endif
                         <button type="submit"
-                                class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md bg-[#0b2112] hover:bg-[#c5983e] text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
-                                title="Search">
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md bg-[#0b2112] hover:bg-[#c5983e] text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
+                            title="Search">
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </button>
                     </div>
@@ -399,22 +399,22 @@
                 <div class="absolute inset-0 w-full h-full pointer-events-auto">
 
                     @forelse($properties as $property)
-                        @php
-                            $pos = $pinPositions[$property->id] ?? ['left' => '50%', 'top' => '50%'];
-                        @endphp
-                        <!-- Custom Pointer {{ $property->id }}: {{ $property->title }} -->
-                        <div class="absolute transform -translate-x-1/2 -translate-y-full cursor-pointer z-20 group"
-                            style="left: {{ $pos['left'] }}; top: {{ $pos['top'] }};"
-                            id="pin-{{ $property->id }}"
-                            onclick="selectPreconListing({{ $property->id }})">
-                            <span class="pin-pulse-glow hidden absolute -inset-2.5 rounded-full border border-[#c5983e]/80 pin-glow-ring pointer-events-none"></span>
-                            <div class="flex flex-col items-center">
-                                <div class="w-8 h-8 rounded-full bg-[#111111] border-2 border-[#c5983e] shadow-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-115">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-[#c5983e]"></span>
-                                </div>
-                                <div class="w-0 h-0 border-solid border-t-[#111111] border-t-[7px] border-x-transparent border-x-[5px] border-b-0 -mt-[1px]"></div>
+                    @php
+                    $pos = $pinPositions[$property->id] ?? ['left' => '50%', 'top' => '50%'];
+                    @endphp
+                    <!-- Custom Pointer {{ $property->id }}: {{ $property->title }} -->
+                    <div class="absolute transform -translate-x-1/2 -translate-y-full cursor-pointer z-20 group"
+                        style="left: {{ $pos['left'] }}; top: {{ $pos['top'] }};"
+                        id="pin-{{ $property->id }}"
+                        onclick="selectPreconListing({{ $property->id }})">
+                        <span class="pin-pulse-glow hidden absolute -inset-2.5 rounded-full border border-[#c5983e]/80 pin-glow-ring pointer-events-none"></span>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-[#111111] border-2 border-[#c5983e] shadow-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-115">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#c5983e]"></span>
                             </div>
+                            <div class="w-0 h-0 border-solid border-t-[#111111] border-t-[7px] border-x-transparent border-x-[5px] border-b-0 -mt-[1px]"></div>
                         </div>
+                    </div>
                     @empty
                     @endforelse
 
@@ -450,22 +450,36 @@
     </div>
 
     @push('scripts')
+    @php
+    $preconData = [];
+    foreach ($properties as $property) {
+    $pos = $pinPositions[$property->id] ?? ['left' => '50%', 'top' => '50%'];
+    $preconData[$property->id] = [
+    'title' => strtoupper($property->title),
+    'city' => strtoupper($property->city),
+    'price' => $property->formatted_price,
+    'url' => route('properties.show', $property->slug),
+    'left' => $pos['left'],
+    'top' => $pos['top'],
+    ];
+    }
+    @endphp
+    @php
+        $preconData = [];
+        foreach ($properties as $property) {
+            $pos = $pinPositions[$property->id] ?? ['left' => '50%', 'top' => '50%'];
+            $preconData[$property->id] = [
+                'title' => strtoupper($property->title),
+                'city'  => strtoupper($property->city),
+                'price' => $property->formatted_price,
+                'url'   => route('properties.show', $property->slug),
+                'left'  => $pos['left'],
+                'top'   => $pos['top'],
+            ];
+        }
+    @endphp
     <script>
-        const PRECON_DATA = {
-            @foreach($properties as $property)
-                @php
-                    $pos = $pinPositions[$property->id] ?? ['left' => '50%', 'top' => '50%'];
-                @endphp
-                {{ $property->id }}: {
-                    title: @json(strtoupper($property->title)),
-                    city: @json(strtoupper($property->city)),
-                    price: @json($property->formatted_price),
-                    url: @json(route('properties.show', $property->slug)),
-                    left: '{{ $pos['left'] }}',
-                    top: '{{ $pos['top'] }}'
-                },
-            @endforeach
-        };
+        const PRECON_DATA = @json($preconData);
 
         function selectPreconListing(id) {
             // Update left column active card state

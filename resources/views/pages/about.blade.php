@@ -289,11 +289,13 @@
                     Every achievement represents the trust our clients place in us. From being recognized among Century 21 Canada's Top 100 Producers to receiving the prestigious Double Centurion Award and Top 30 Under 30 recognition, these milestones reflect our unwavering commitment to excellence, integrity, and exceptional client experiences.
                 </p>
             </div>
-            <div class="relative min-h-[380px] lg:min-h-full">
-                <img src="{{ asset('assets/images/about/Group 1686565519.png') }}"
-                    onerror="this.src='{{ asset('assets/images/founder-nakul.jpg') }}'"
-                    alt="Recognized Among Ontario's Best"
-                    class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="p-6 sm:p-10 lg:p-12 flex items-center justify-center">
+                <div class="relative w-full min-h-[340px] sm:min-h-[400px] lg:h-[440px] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                    <img src="{{ asset('assets/images/about/Group 1686565519.png') }}"
+                        onerror="this.src='{{ asset('assets/images/founder-nakul.jpg') }}'"
+                        alt="Recognized Among Ontario's Best"
+                        class="absolute inset-0 w-full h-full object-cover object-center" />
+                </div>
             </div>
         </div>
     </section>
@@ -304,10 +306,10 @@
 
             <!-- Top: Wide Landscape Office / Team Showcase Image -->
             <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#0b1f12] group">
-                <img src="{{ asset('assets/images/about/Group 1686565520.png') }}"
+                <img src="{{ asset('assets/images/team-collective.jpg') }}"
                     onerror="this.src='{{ asset('assets/images/vision-interior.jpg') }}'"
                     alt="Ethereal Estates Team — A Vision of Inspired Living"
-                    class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out" />
+                    class="w-full h-full object-cover object-[center_25%] group-hover:scale-[1.02] transition-transform duration-700 ease-out" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#061209]/80 via-[#061209]/15 to-transparent"></div>
                 <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#c5983e] font-semibold">

@@ -162,7 +162,7 @@
                     </button>
 
                     <!-- Open Wishlist Drawer -->
-                    <button type="button"
+                    <!-- <button type="button"
                         @click="savedDrawerOpen = true"
                         class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs hover:border-[#c5983e] transition-colors cursor-pointer"
                         title="View Wishlist">
@@ -183,7 +183,7 @@
                         class="text-xs uppercase tracking-wider font-medium text-gray-600 hover:text-[#c5983e] transition-colors pl-2 border-l border-gray-200">
                         Sign In
                     </a>
-                    @endauth
+                    @endauth -->
 
                     <button type="button"
                         @click="openUnlockModal('VIP Priority Access')"
@@ -224,7 +224,7 @@
                     </div>
 
                     <!-- Wishlist & Client Access Card -->
-                    <div class="p-5 rounded-xl bg-white border border-gray-200 mb-6 flex flex-col gap-3 shadow-sm">
+                    <!-- <div class="p-5 rounded-xl bg-white border border-gray-200 mb-6 flex flex-col gap-3 shadow-sm">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-heart text-[#c5983e] text-sm"></i>
@@ -256,7 +256,7 @@
                             </a>
                             @endguest
                         </div>
-                    </div>
+                    </div> -->
 
                     <!-- Direct VIP CTA Banner -->
                     <!-- <div class="p-5 rounded-xl bg-[#0b2112] text-white flex items-center justify-between">
@@ -431,13 +431,43 @@
                             :class="plansUnlocked ? 'border-[#c5983e]/60 bg-white' : 'cursor-pointer'"
                             @click="!plansUnlocked && openUnlockModal('{{ addslashes($plan->name) }}')">
 
-                            <!-- Locked State: Single Lock Avatar -->
+                            <!-- Locked State: Blurry Architectural Floor Plan Background + Single Lock Avatar -->
                             <template x-if="!plansUnlocked">
-                                <div class="flex flex-col items-center justify-center text-center">
-                                    <div class="w-14 h-14 rounded-full bg-[#0b2112] text-[#c5983e] flex items-center justify-center shadow-lg border border-[#c5983e]/40 mb-3 group-hover:scale-105 transition-transform">
-                                        <i class="fa-solid fa-lock text-xl"></i>
+                                <div class="relative w-full h-full flex flex-col items-center justify-center text-center">
+                                    <!-- Blurred Dummy Architectural Blueprint Background -->
+                                    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden blur-[2.5px] opacity-60 scale-105 bg-white p-3">
+                                        <svg viewBox="0 0 320 220" class="w-full h-full stroke-[#0b2112]/60 fill-none" stroke-width="2">
+                                            <!-- Outer walls -->
+                                            <rect x="14" y="14" width="292" height="192" stroke-width="3" fill="#fdfaf4" />
+                                            <!-- Room partitions -->
+                                            <line x1="150" y1="14" x2="150" y2="120" />
+                                            <line x1="14" y1="120" x2="210" y2="120" />
+                                            <line x1="210" y1="14" x2="210" y2="206" />
+                                            <line x1="110" y1="120" x2="110" y2="206" />
+                                            <!-- Door arcs -->
+                                            <path d="M 150 75 A 20 20 0 0 1 170 95" stroke="#c5983e" stroke-width="1.5" stroke-dasharray="3 2" />
+                                            <path d="M 110 155 A 18 18 0 0 0 128 173" stroke="#c5983e" stroke-width="1.5" stroke-dasharray="3 2" />
+                                            <!-- Furniture / Kitchen island outlines -->
+                                            <rect x="164" y="34" width="32" height="18" rx="2" stroke-width="1.2" />
+                                            <rect x="34" y="32" width="76" height="44" rx="3" stroke-width="1.2" />
+                                            <rect x="228" y="34" width="60" height="54" rx="3" stroke-width="1.2" />
+                                            <!-- Labels -->
+                                            <text x="52" y="96" class="fill-[#0b2112]/70 stroke-none text-[9px] font-bold tracking-widest">GREAT ROOM</text>
+                                            <text x="160" y="102" class="fill-[#0b2112]/70 stroke-none text-[8px] font-bold tracking-widest">KITCHEN</text>
+                                            <text x="234" y="112" class="fill-[#0b2112]/70 stroke-none text-[8px] font-bold tracking-widest">PRIMARY</text>
+                                            <text x="36" y="168" class="fill-[#0b2112]/70 stroke-none text-[8px] font-bold tracking-widest">FOYER</text>
+                                            <text x="136" y="168" class="fill-[#0b2112]/70 stroke-none text-[8px] font-bold tracking-widest">DINING</text>
+                                            <text x="236" y="168" class="fill-[#0b2112]/70 stroke-none text-[8px] font-bold tracking-widest">GARAGE</text>
+                                        </svg>
                                     </div>
-                                    <span class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Floor Plan Locked</span>
+
+                                    <!-- Frosted Overlay + Lock Avatar -->
+                                    <div class="relative z-10 flex flex-col items-center justify-center px-5 py-3.5 rounded-2xl bg-white/55 backdrop-blur-[2px] border border-white/70 shadow-sm">
+                                        <div class="w-14 h-14 rounded-full bg-[#0b2112] text-[#c5983e] flex items-center justify-center shadow-lg border border-[#c5983e]/40 mb-2.5 group-hover:scale-105 transition-transform">
+                                            <i class="fa-solid fa-lock text-xl"></i>
+                                        </div>
+                                        <span class="text-[10px] text-gray-800 uppercase tracking-widest font-bold">Floor Plan Locked</span>
+                                    </div>
                                 </div>
                             </template>
 

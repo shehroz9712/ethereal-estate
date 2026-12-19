@@ -51,7 +51,41 @@ class PropertyController extends Controller
                 return $order[$p->slug] ?? ($p->sort_order + 10);
             })->values();
 
-        return view('pages.properties.index', compact('properties', 'filters'));
+        $activePage = 'properties';
+        $pageTitle = 'MLS Listings — Ethereal Estates';
+
+        return view('pages.properties.index', compact('properties', 'filters', 'activePage', 'pageTitle'));
+    }
+
+    /**
+     * Commercial real estate listings view.
+     */
+    public function commercial(Request $request): View
+    {
+        $filters = $request->only(['search', 'city', 'price_range', 'max_price']);
+
+        $commercialQuery = Property::with(['images', 'location'])
+            ->active()
+            ->where(function ($q) {
+                $q->where('property_type', 'like', '%Commercial%')
+                  ->orWhere('short_description', 'like', '%Commercial%');
+            });
+
+        if (array_filter($filters)) {
+            $commercialQuery->filter($filters);
+        }
+
+        $properties = $commercialQuery->get();
+
+        // Graceful fallback to active portfolio when no dedicated commercial records exist yet
+        if ($properties->isEmpty() && !array_filter($filters)) {
+            $properties = Property::with(['images', 'location'])->active()->get();
+        }
+
+        $activePage = 'commercial';
+        $pageTitle = 'Commercial — Ethereal Estates';
+
+        return view('pages.properties.index', compact('properties', 'filters', 'activePage', 'pageTitle'));
     }
 
     /**

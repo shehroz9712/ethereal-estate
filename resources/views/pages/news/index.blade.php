@@ -3,10 +3,10 @@
     <div class="px-4 lg:px-14 pt-4">
         <div class="relative w-full rounded-2xl overflow-hidden min-h-[340px] sm:min-h-[400px] flex items-center justify-center text-center p-8 bg-[#06130d]">
             <img src="{{ asset('assets/images/news-hero.jpg') }}"
-                 onerror="this.src='{{ asset('assets/images/prop-1.jpg') }}'"
+                 onerror="this.src='{{ asset('assets/images/prop-orchard-south.jpg') }}'"
                  alt="Market Insights Hero"
-                 class="absolute inset-0 w-full h-full object-cover opacity-35" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06130d] via-black/40 to-black/30"></div>
+                 class="absolute inset-0 w-full h-full object-cover object-center opacity-65" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06130d]/90 via-black/45 to-black/35"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto text-white">
                 <span class="inline-block text-[#d5a94e] text-xs font-bold tracking-[0.28em] uppercase mb-4">

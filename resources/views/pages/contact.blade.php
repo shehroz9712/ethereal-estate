@@ -5,8 +5,8 @@
         <div class="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] rounded-2xl overflow-hidden shadow-2xl bg-[#09150e] flex items-center justify-center text-center p-6">
             <img src="{{ asset('assets/images/contact-hero.jpg') }}"
                  alt="Contact Ethereal Estates"
-                 class="absolute inset-0 w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/35 to-black/55 pointer-events-none"></div>
+                 class="absolute inset-0 w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/45 to-black/65 pointer-events-none"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
                 <h1 class="font-fragment text-white text-3xl sm:text-4xl lg:text-[44px] uppercase tracking-[0.06em] leading-tight mb-3">

@@ -25,6 +25,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/pre-construction', [PreConstructionController::class, 'index'])->name('pre-construction');
 Route::get('/properties', [PropertyController::class, 'index'])->name('properties.index');
 Route::get('/mls-listings', [PropertyController::class, 'index'])->name('mls.listings');
+Route::get('/commercial', [PropertyController::class, 'commercial'])->name('commercial');
 Route::get('/api/mls/listings', [PropertyController::class, 'mlsApiIndex'])->name('api.mls.listings');
 Route::redirect('/featured-properties', '/properties');
 Route::redirect('/featured-listings', '/properties');

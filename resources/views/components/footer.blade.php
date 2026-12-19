@@ -12,7 +12,7 @@
                 </a>
                 <p class="text-[12px] tracking-[0.25em] text-[#c5983e] font-serif italic">Let's Talk Real Estate</p>
                 <a href="mailto:office@etherealestates.ca"
-                    class="font-fragment text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] text-white hover:text-[#c5983e] transition-colors block leading-none">
+                    class="font-fragment text-base sm:text-lg lg:text-xl text-white hover:text-[#c5983e] transition-colors block leading-snug tracking-wide">
                     office@etherealestates.ca
                 </a>
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-xs text-white/60 font-light pt-2">
@@ -47,6 +47,12 @@
                     <li>
                         <a href="{{ route('properties.index') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
                             <span>MLS Listings</span>
+                            <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('commercial') }}" class="group/link inline-flex items-center gap-1.5 hover:text-[#c5983e] transition-colors">
+                            <span>Commercial</span>
                             <i class="fa-solid fa-arrow-up rotate-45 text-[9px] text-[#c5983e]/0 group-hover/link:text-[#c5983e] transition-all transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"></i>
                         </a>
                     </li>

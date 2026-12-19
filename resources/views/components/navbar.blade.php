@@ -5,8 +5,9 @@
 
 @php
 $links = [
-'pre-construction' => ['route' => 'pre-construction', 'label' => 'Pre-Construction'],
 'properties' => ['route' => 'properties.index', 'label' => 'MLS Listings'],
+'commercial' => ['route' => 'commercial', 'label' => 'Commercial'],
+'pre-construction' => ['route' => 'pre-construction', 'label' => 'Pre-Construction'],
 'about' => ['route' => 'about', 'label' => 'Who We Are'],
 'contact' => ['route' => 'contact', 'label' => 'Contact Us'],
 'rebate' => ['route' => 'rebate-calculator', 'label' => 'Calculate Your Rebate'],
@@ -15,13 +16,13 @@ $links = [
 
 @if ($dark)
 <!-- ═══════════ TRANSPARENT DARK NAVBAR (Hero video mode) ═══════════ -->
-<header id="site-navbar" class="absolute inset-x-0 top-0 z-50 flex items-center justify-between pl-2 sm:pl-3 lg:pl-4 pr-4 sm:pr-6 lg:pr-8 py-4 sm:py-5 transition-all duration-300">
+<header id="site-navbar" class="absolute inset-x-0 top-0 z-50 flex items-center justify-between pl-2 sm:pl-3 lg:pl-4 pr-4 sm:pr-6 lg:pr-8 py-2.5 sm:py-3 transition-all duration-300">
     <!-- Logo (Hidden on homepage because BADA LOGO is placed in screen center) -->
     @if ($activePage !== 'home')
     <a href="{{ route('home') }}" class="shrink-0 group block">
         <img src="{{ asset('assets/images/logo.png') }}"
             alt="Ethereal Estates"
-            class="h-12 sm:h-14 md:h-16 lg:h-[70px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-85" />
+            class="h-14 sm:h-16 md:h-20 lg:h-24 w-auto object-contain transition-opacity duration-300 group-hover:opacity-85" />
     </a>
 
     <!-- Center Horizontal Search Bar (Triggers Search Modal) -->
@@ -98,7 +99,7 @@ $links = [
 @else
 <!-- ═══════════ LIGHT / STICKY NAVBAR ═══════════ -->
 <header id="site-navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
-    <div class="flex items-center justify-between pl-2 sm:pl-3 lg:pl-4 pr-4 sm:pr-6 lg:pr-8 py-3.5 sm:py-4">
+    <div class="flex items-center justify-between pl-2 sm:pl-3 lg:pl-4 pr-4 sm:pr-6 lg:pr-8 py-2.5 sm:py-3">
 
         <!-- Left: Logo -->
         <div class="flex items-center shrink-0">
@@ -106,7 +107,7 @@ $links = [
                 <img src="{{ asset('assets/images/logo-dark.png') }}"
                     onerror="this.src='{{ asset('assets/images/logo.png') }}'"
                     alt="Ethereal Estates"
-                    class="h-12 sm:h-14 md:h-16 lg:h-[70px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-85" />
+                    class="h-14 sm:h-16 md:h-20 lg:h-24 w-auto object-contain transition-opacity duration-300 group-hover:opacity-85" />
             </a>
         </div>
 

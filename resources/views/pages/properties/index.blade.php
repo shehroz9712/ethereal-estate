@@ -1,4 +1,4 @@
-<x-layouts.app activePage="properties" title="MLS Listings — Ethereal Estates">
+<x-layouts.app :activePage="$activePage ?? 'properties'" :title="$pageTitle ?? 'MLS Listings — Ethereal Estates'">
 
     @push('styles')
     <style>
